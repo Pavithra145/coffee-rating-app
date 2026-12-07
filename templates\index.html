@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>The Great Coffee Rating App</title>
+    <style>
+        body { font-family: Arial; background: #FFF8E1; text-align: center; }
+        .card { background: white; width: 400px; margin: 10px auto; padding: 15px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px #ccc; }
+        button { background: #FF9800; color: white; border: none; padding: 8px 15px; border-radius: 20px; cursor: pointer; font-size: 18px; }
+        .votes { font-weight: bold; color: #6D4C41; }
+    </style>
+</head>
+<body>
+    <h1>☕ The Great Coffee Rating App</h1>
+    <p>Vote for your favourite coffee!</p>
+    {% for c in coffees %}
+    <div class="card">
+        <div style="text-align:left">
+            <b>{{ c['name'] }}</b><br>
+            <small>{{ c['origin'] }}</small>
+        </div>
+        <div>
+            <span class="votes">⭐ {{ c['votes'] }} votes</span><br><br>
+            <a href="/vote/{{ c['id'] }}"><button>+ Vote</button></a>
+        </div>
+    </div>
+    {% endfor %}
+</body>
+</html>
